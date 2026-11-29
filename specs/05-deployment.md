@@ -150,7 +150,7 @@ Skrip Playwright kecil dijalankan terhadap URL preview dan, setelah cutover, ter
 - [x] AC12. Push ke branch selain `main` dan `react-rewrite` tidak menjalankan build di Vercel (status dilewati), sedangkan CI GitHub Actions tetap berjalan di PR-nya.
 - [x] AC2. Membuka langsung `/projects/<slug>` dan path acak di preview dan di produksi tidak menghasilkan 404 dari platform.
 - [x] AC3. Berkas di `/assets/`, `robots.txt`, `sitemap.xml`, favicon, dan gambar OG disajikan sebagai berkas aslinya, bukan `index.html`.
-- [ ] AC4. `alvinreihans.vercel.app` melayani situs dari production deployment terbaru (sebelumnya terpenuhi untuk `alvinreihans.web.id`; diperiksa ulang setelah ganti domain).
+- [x] AC4. `alvinreihans.vercel.app` melayani situs dari production deployment terbaru, dan `http://` dialihkan ke `https://` (diperiksa 2026-11-29 setelah ganti domain; sebelumnya terpenuhi untuk `alvinreihans.web.id`).
 - [x] AC5. Header keamanan dan `Cache-Control` di `vercel.json` terpasang pada respons produksi.
 - [x] AC6. `sitemap.xml` memuat `/`, `/cv`, dan setiap project dari `meta.json`, dan `robots.txt` menunjuk ke sitemap itu.
 - [x] AC7. Halaman 404 memuat `noindex`.
