@@ -2,7 +2,7 @@
 // and one URL per project folder, so a new project needs no change here.
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 
-const SITE = 'https://alvinreihans.web.id';
+const SITE = 'https://alvinreihans.vercel.app';
 const PROJECTS = 'src/content/projects';
 
 const slugs = readdirSync(PROJECTS, { withFileTypes: true })

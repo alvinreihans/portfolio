@@ -146,4 +146,4 @@ Tidak ada library untuk frontmatter karena memang tidak dipakai. Konten dimuat d
 
 ## Pertanyaan terbuka
 
-- Q6.2. **Ditunda.** Tautan "demo" memakai URL Vercel apa adanya (`money-tracker-six-henna.vercel.app`) sampai owner memutuskan soal domain pribadi untuk beberapa aplikasi. Penempatan di `alvinreihans.web.id/app/...` atau subdomain belum diputuskan dan tidak menghalangi implementasi spec ini.
+- Q6.2. **Ditunda.** Tautan "demo" memakai URL Vercel apa adanya (`money-tracker-six-henna.vercel.app`) sampai owner memutuskan soal domain pribadi untuk beberapa aplikasi. Penempatan di `alvinreihans.vercel.app/app/...` atau subdomain belum diputuskan dan tidak menghalangi implementasi spec ini.

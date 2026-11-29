@@ -49,7 +49,7 @@ Portfolio pribadi Alvin sebagai full-stack developer yang berminat pada sistem b
 - F1. Tombol bahasa EN/ID. Default mengikuti bahasa browser, pilihan diingat di `localStorage`. `<html lang>` ikut berubah.
 - F2. Tombol Day/Night. Selama pengunjung belum memilih sendiri, tema mengikuti pengaturan sistem atau browser (`prefers-color-scheme`: gelap menjadi Night, terang menjadi Day) dan ikut berganti jika pengaturan itu berubah. Setelah pengunjung memilih lewat tombol, pilihannya disimpan di `localStorage` dan dipakai di kunjungan berikutnya. Detail di `02-design-system.md`.
 - F3. Layout responsif (mobile first, lebar konten maksimal 1200px).
-- F4. Halaman CV (`/cv`): pratinjau CV terbaru di dalam situs, unduh PDF, dan buka di tab baru. `alvinreihans.web.id/cv` sekaligus menjadi tautan pendek untuk lamaran. Detail di `04-pages.md`.
+- F4. Halaman CV (`/cv`): pratinjau CV terbaru di dalam situs, unduh PDF, dan buka di tab baru. `alvinreihans.vercel.app/cv` sekaligus menjadi tautan pendek untuk lamaran. Detail di `04-pages.md`.
 - F5. Kontak lewat tautan `mailto:` berupa ikon mail di section Contact (Q4.27 di `04-pages.md`; tombol "Salin email" tidak dipakai).
 - F6. Money Tracker di urutan pertama Works, dengan diagram arsitektur di halaman ceritanya dan tautan ke repo dan demo (kartunya sama seperti project lain, Q4.30 di `04-pages.md`).
 - F7. Section works yang menampilkan semua project sebagai kartu.
@@ -92,11 +92,11 @@ Vite, React, TypeScript, React Router, Tailwind CSS, react-i18next. Di-hosting d
 - [x] AC8. Tidak ada error di console dan tidak ada request jaringan yang gagal di semua route. Pesan yang berasal dari dalam iframe pihak ketiga (pratinjau Google Docs di `/cv`) tidak dihitung, karena di luar kendali situs.
 - [x] AC9. Semua project yang terdaftar tampil di section works, masing-masing dengan tautan yang valid.
 - [x] AC10. Tautan `mailto:` membuka klien email dengan alamat benar.
-- [x] AC11. Halaman memuat `<link rel="canonical">` ke `https://alvinreihans.web.id`.
+- [x] AC11. Halaman memuat `<link rel="canonical">` ke `https://alvinreihans.vercel.app`.
 - [x] AC12. Setiap project di works membuka halaman detail yang memuat cerita dalam bahasa yang sedang dipilih; jika terjemahan belum ada, tampil versi Indonesia beserta pemberitahuan (Indonesia adalah bahasa sumber, lihat `03-i18n.md`).
 - [x] AC13. Semua gambar di cerita punya teks alternatif (`alt`), dimuat dengan lazy loading, dan tidak menyebabkan layout shift.
 - [x] AC14. Maskot berang-berang tampil di tema Day dan Night, dan animasinya (jika ada) berhenti saat `prefers-reduced-motion` aktif.
-- [x] AC15. Membuka langsung `alvinreihans.web.id/cv` menampilkan pratinjau CV sesuai bahasa aktif, dan CV bisa diunduh dalam maksimal dua klik dari halaman mana pun (tautan CV di navbar, lalu Unduh PDF).
+- [x] AC15. Membuka langsung `alvinreihans.vercel.app/cv` menampilkan pratinjau CV sesuai bahasa aktif, dan CV bisa diunduh dalam maksimal dua klik dari halaman mana pun (tautan CV di navbar, lalu Unduh PDF).
 
 ## Keputusan
 
@@ -104,7 +104,7 @@ Vite, React, TypeScript, React Router, Tailwind CSS, react-i18next. Di-hosting d
 - Q1.2. Experience: PT Intramedika Global Digital, Junior Software Developer (sesuai CV), sejak 18 Februari 2026.
 - Q1.3. Kontak memakai `mailto:`.
 - Q1.4. Tidak ada badge "Open to work".
-- Q1.5. URL kanonik: `alvinreihans.web.id` (tanpa `www`). Konsekuensi: di Vercel, `www` harus mengarah (redirect) ke domain tanpa `www`. Saat ini arahnya terbalik; perubahan ini dibahas di `05-deployment.md` dan dilakukan owner di dashboard Vercel.
+- Q1.5. URL kanonik: `alvinreihans.vercel.app` (diubah 2026-11-29; sebelumnya `alvinreihans.web.id`, yang tidak diperpanjang). Detail di `05-deployment.md`.
 - Q1.6. "Works" berupa section di halaman utama.
 - Q1.7. Maskot pixel art dipakai.
 - Q1.8. Setiap project punya halaman detail berupa cerita yang ditulis dengan markdown.

@@ -5,7 +5,7 @@ import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
-const SITE = 'https://alvinreihans.web.id';
+const SITE = 'https://alvinreihans.vercel.app';
 const SSR_DIR = 'dist-prerender';
 const { render, PAGES, NOT_FOUND_PATH } = await import(
   pathToFileURL(join(SSR_DIR, 'entry-prerender.js')).href
