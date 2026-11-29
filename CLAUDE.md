@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Working agreement for the portfolio rewrite (alvinreihans.web.id): a React SPA replacing the static HTML/CSS/JS site.
+Working agreement for the portfolio rewrite (alvinreihans.vercel.app): a React SPA replacing the static HTML/CSS/JS site.
 
 ## Ground rules
 
@@ -12,7 +12,7 @@ Working agreement for the portfolio rewrite (alvinreihans.web.id): a React SPA r
 6. **Definition of done.** Every feature has acceptance criteria in its spec. Verify with Playwright (EN/ID, Day/Night, mobile and desktop) before calling it done. Report failures faithfully.
 7. **Accessibility is part of the spec.** WCAG AA contrast, keyboard navigation, visible focus, `prefers-reduced-motion` respected, `<html lang>` follows the selected language.
 8. **Performance.** Optimized images (avif), preloaded fonts, Lighthouse 90+ for Performance and Accessibility.
-9. **Protect the live site.** `main` is deployed to alvinreihans.web.id via Vercel (version 1.0.0 went live on 2026-11-02). Every change reaches `main` only through a reviewed PR with green CI, and is checked locally (`npm run build`, then the Playwright checks) before merging, because merging deploys to production at once.
+9. **Protect the live site.** `main` is deployed to alvinreihans.vercel.app via Vercel (version 1.0.0 went live on 2026-11-02). Every change reaches `main` only through a reviewed PR with green CI, and is checked locally (`npm run build`, then the Playwright checks) before merging, because merging deploys to production at once.
 10. **No private data in code** beyond what is already public (email in the footer). The contact form approach is decided in a spec first.
 11. **Content comes from the owner.** Numbers, claims, and project stories are only used when the owner confirms them. Placeholders are marked clearly (`TODO(owner)`).
 12. **Language.** Indonesian first. UI copy is written in Indonesian (source and fallback language) and translated to English, both living in the locale files (see `specs/03-i18n.md`). Code comments and identifiers are in English. Specs in `specs/` are written in Indonesian (technical terms stay in English).
@@ -38,4 +38,4 @@ main (live site)
 - Goal: job hunting (recruiters should get it in 10 to 30 seconds) plus personal showcase.
 - Design direction: `mockups/c-minimal-refero.html` (local only, git-ignored): minimal light layout, Refero "Obscura" style, Jersey 10 headings, Manrope body, Cloud Mist `#e3f1fe` canvas, Signal Orange `#ff5e24` accent, pixel sun/moon/stars with a Day/Night theme (not light/dark).
 - Planned stack: Vite, React, TypeScript, React Router, Tailwind CSS, react-i18next. Vercel needs a rewrite of all paths to `index.html` for client-side routing.
-- Hosting: Vercel (production branch `main`), domain alvinreihans.web.id at DomaiNesia.
+- Hosting: Vercel (production branch `main`), free Vercel domain alvinreihans.vercel.app (the paid alvinreihans.web.id lapsed on 2026-11-29).

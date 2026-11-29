@@ -283,7 +283,7 @@ Perilaku dan batasan:
 - Isi bingkai adalah tampilan pratinjau milik Google (latar dan kontrol kecil Google), tidak mengikuti tema Day/Night. Yang mengikuti tema adalah halaman di sekelilingnya.
 - Jika iframe gagal dimuat (misalnya pengaturan berbagi dokumen berubah), tombol Unduh PDF dan Buka di tab baru tetap tersedia sebagai jalan keluar.
 - `document.title`: "CV · alvinreihans".
-- `alvinreihans.web.id/cv` adalah tautan pendek resmi untuk CV (misalnya di email lamaran dan profil LinkedIn).
+- `alvinreihans.vercel.app/cv` adalah tautan pendek resmi untuk CV (misalnya di email lamaran dan profil LinkedIn).
 
 ## 404
 
@@ -329,14 +329,14 @@ Kata kunci terlarang yang diperiksa: `E-Klaim`, `INA-CBG`, `iDRG`, `SIMRS`, `BPJ
 
 Metadata statis di `index.html`, dalam **bahasa Inggris** (keputusan Q3.7 di `03-i18n.md`), karena pratinjau tautan dan mesin pencari tidak menjalankan pemilihan bahasa:
 
-- `<title>`, `<meta name="description">`, `<link rel="canonical" href="https://alvinreihans.web.id/">`.
+- `<title>`, `<meta name="description">`, `<link rel="canonical" href="https://alvinreihans.vercel.app/">`.
 - Open Graph: `og:type` (`website`), `og:title`, `og:description`, `og:url`, `og:image`, `og:image:alt`, `og:locale` (`en_US`) dan `og:locale:alternate` (`id_ID`).
 - `<html lang="en">` sebagai nilai awal; skrip penentu bahasa menggantinya sebelum render pertama.
 - Usulan teks (ditinjau owner): judul "Alvin Reihansyah Makarim · Full-Stack Developer"; deskripsi "Full-stack developer focused on reliable backend systems. Works with Node.js, React, and PostgreSQL, with production deployment experience on AWS and Google Cloud." Kartu Twitter/X: `twitter:card` = `summary_large_image`.
 
 **Gambar Open Graph** (dibuat sebagai bagian dari pekerjaan ini):
 - Berkas `public/og-image.png`, ukuran 1200x630, berat di bawah 300 KB.
-- Isi: nama, peran (Full-Stack Developer), domain `alvinreihans.web.id`, maskot berang-berang, serta matahari dan awan pixel, dengan palet Day dan font Jersey 10 dan Manrope.
+- Isi: nama, peran (Full-Stack Developer), domain `alvinreihans.vercel.app`, maskot berang-berang, serta matahari dan awan pixel, dengan palet Day dan font Jersey 10 dan Manrope.
 - Dihasilkan dari templat HTML sekali jalan (tangkapan layar), lalu berkasnya yang disimpan. Pembuatan menunggu sprite berang-berang disetujui (lihat `02-design-system.md`).
 - Catatan: pratinjau tautan di LinkedIn dan platform lain menyimpan cache; perubahan gambar bisa baru terlihat setelah cache diperbarui.
 
@@ -419,7 +419,7 @@ Catatan: `project:noEnglish` hanya muncul saat bahasa Inggris dipilih dan `en.md
 - [x] AC11. Halaman 404 menampilkan pesan, tombol kembali ke beranda, serta langit, adegan, dan Contact seperti halaman lain, dan muncul untuk path yang tidak dikenal.
 - [x] AC12. Hero tidak memuat foto profil, badge, atau maskot.
 - [x] AC13. Tidak ada scroll horizontal di 320px dan seterusnya, pada kedua bahasa dan kedua tema.
-- [x] AC14. `index.html` memuat canonical `https://alvinreihans.web.id/`, metadata dasar berbahasa Inggris, dan tag Open Graph lengkap (`og:locale` `en_US`) dengan `og:image` yang mengarah ke berkas yang ada.
+- [x] AC14. `index.html` memuat canonical `https://alvinreihans.vercel.app/`, metadata dasar berbahasa Inggris, dan tag Open Graph lengkap (`og:locale` `en_US`) dengan `og:image` yang mengarah ke berkas yang ada.
 - [x] AC15. Roadmap menampilkan semua kejadian dari `experience.json`, urut dari terbaru, dan setiap item punya label teks jenis serta tanggal dalam `<time>`.
 - [x] AC16. `main` hanya memuat commit `init` dan simpul merge; Kuliah dan Pekerjaan punya cabang sendiri; Magang, Pelatihan, dan Skripsi bercabang dari induknya (`kuliah` atau `main`) saat mulai dan menyatu ke induk itu pada tanggal selesai; cabang `ongoing` (pekerjaan saat ini) tidak menyatu (Q4.19). Sertifikasi tidak punya garis sendiri dan tampil di kartu program asalnya, dengan "Lihat semua (N)" yang bisa dibuka dengan keyboard.
 - [x] AC17. Garis dan simpul roadmap tidak dibacakan screen reader (`aria-hidden`) dan pembedaan jenis tetap terbaca tanpa warna.

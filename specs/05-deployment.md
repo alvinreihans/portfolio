@@ -66,16 +66,15 @@ Catatan:
 
 ## Domain dan DNS
 
-- Domain utama (kanonik): `alvinreihans.web.id`. `www.alvinreihans.web.id` dialihkan permanen (308) ke domain utama.
-- Perubahan yang diperlukan: di Vercel (Settings, Domains) balik arah redirect, yaitu `www` mengarah ke domain utama dan domain utama terhubung langsung ke Production. **Tidak ada perubahan di DomaiNesia**; kedua record DNS yang ada tetap dipakai.
+- Domain utama (kanonik): `alvinreihans.vercel.app`, subdomain gratis dari Vercel yang terpasang di Settings, Domains, dan terhubung ke Production. Tidak ada DNS yang perlu dikelola.
+- Riwayat: sampai 2026-11-29 domainnya `alvinreihans.web.id` (DomaiNesia) dengan `www` dialihkan (308) ke domain tanpa `www`. Domain itu tidak diperpanjang dan sudah dilepas dari project Vercel.
 - Tautan lama berbasis hash tetap aman: `/#works` kebetulan cocok dengan id section baru, `/#home` membawa ke atas, dan `/#blog` diabaikan karena blog tidak ada lagi.
-- Pengingat operasional: tanggal perpanjangan domain `.web.id` di DomaiNesia dicatat owner di kalender pribadi.
 
 ## Alur kerja deployment
 
 | Kejadian | Hasil di Vercel |
 |---|---|
-| Push ke `main` | Production deployment ke `alvinreihans.web.id` |
+| Push ke `main` | Production deployment ke `alvinreihans.vercel.app` |
 | Push ke `react-rewrite` | Preview deployment dengan URL stabil |
 | Push ke branch lain (`feat/*`, `fix/*`, `chore/*`, `docs/*`) | **Tidak di-build** (dilewati lewat Ignored Build Step), untuk menghemat kuota build Vercel Hobby |
 
@@ -99,7 +98,7 @@ Pengujian Playwright penuh tidak dijalankan di CI pada versi pertama; dijalankan
 
 ## robots.txt, sitemap, dan metadata
 
-- `public/robots.txt`: mengizinkan semua halaman dan menunjuk `Sitemap: https://alvinreihans.web.id/sitemap.xml`.
+- `public/robots.txt`: mengizinkan semua halaman dan menunjuk `Sitemap: https://alvinreihans.vercel.app/sitemap.xml`.
 - `sitemap.xml` memuat `/`, `/cv`, dan `/projects/<slug>` untuk tiap project. Dibuat saat build oleh skrip Node kecil (tanpa dependency baru) yang membaca `meta.json` semua project, dijalankan lewat langkah `prebuild`.
 - Karena situs ini SPA yang dirender di browser, pratinjau tautan di media sosial memakai gambar dan teks Open Graph yang sama untuk semua URL (keputusan sebelumnya: tanpa render di server dan tanpa bahasa di URL).
 
@@ -124,7 +123,7 @@ Pengujian Playwright penuh tidak dijalankan di CI pada versi pertama; dijalankan
 
 1. Owner membuka PR `react-rewrite` ke `main` dan meninjau diff dan URL preview terakhir.
 2. Owner me-merge PR (disarankan merge commit agar riwayat pengerjaan tetap terlihat).
-3. Vercel otomatis membuat production deployment. Asisten menjalankan pemeriksaan asap terhadap `https://alvinreihans.web.id` (lihat Verifikasi).
+3. Vercel otomatis membuat production deployment. Asisten menjalankan pemeriksaan asap terhadap `https://alvinreihans.vercel.app` (lihat Verifikasi).
 4. Owner membalik arah redirect `www` ke domain utama di Vercel (jika belum), lalu diverifikasi dengan `curl -I`.
 5. Owner membuat tag `v1.0.0` di `main` dan mendorongnya; catatan rilis diambil dari `CHANGELOG.md`.
 6. Owner menghapus branch `react-rewrite` (lokal dan remote) bila sudah tidak dipakai.
@@ -141,7 +140,7 @@ Skrip Playwright kecil dijalankan terhadap URL preview dan, setelah cutover, ter
 - Kedua tautan ekspor CV (Google Docs, Indonesia dan Inggris) menjawab 200 bertipe PDF, dan teksnya lolos pemindaian nomor telepon dan kata kunci terlarang.
 - `/cv` (dibuka langsung) memuat iframe pratinjau dari `docs.google.com` untuk kedua bahasa, tanpa diblokir CSP.
 - `/robots.txt`, `/sitemap.xml`, `/favicon.svg`, `/og-image.png` menjawab 200 dengan tipe yang benar.
-- `www.alvinreihans.web.id` mengalihkan (308) ke `alvinreihans.web.id`, dan `http://` ke `https://`.
+- `http://alvinreihans.vercel.app` mengalihkan ke `https://`.
 - Header keamanan dan `Cache-Control` sesuai `vercel.json`.
 - Tidak ada error di console dan tidak ada request yang gagal di semua route.
 
@@ -151,7 +150,7 @@ Skrip Playwright kecil dijalankan terhadap URL preview dan, setelah cutover, ter
 - [x] AC12. Push ke branch selain `main` dan `react-rewrite` tidak menjalankan build di Vercel (status dilewati), sedangkan CI GitHub Actions tetap berjalan di PR-nya.
 - [x] AC2. Membuka langsung `/projects/<slug>` dan path acak di preview dan di produksi tidak menghasilkan 404 dari platform.
 - [x] AC3. Berkas di `/assets/`, `robots.txt`, `sitemap.xml`, favicon, dan gambar OG disajikan sebagai berkas aslinya, bukan `index.html`.
-- [x] AC4. `alvinreihans.web.id` melayani situs, dan `www.alvinreihans.web.id` dialihkan permanen ke domain tanpa `www`.
+- [ ] AC4. `alvinreihans.vercel.app` melayani situs dari production deployment terbaru (sebelumnya terpenuhi untuk `alvinreihans.web.id`; diperiksa ulang setelah ganti domain).
 - [x] AC5. Header keamanan dan `Cache-Control` di `vercel.json` terpasang pada respons produksi.
 - [x] AC6. `sitemap.xml` memuat `/`, `/cv`, dan setiap project dari `meta.json`, dan `robots.txt` menunjuk ke sitemap itu.
 - [x] AC7. Halaman 404 memuat `noindex`.
@@ -162,7 +161,7 @@ Skrip Playwright kecil dijalankan terhadap URL preview dan, setelah cutover, ter
 
 ## Di luar cakupan
 
-- Penempatan aplikasi lain (misalnya Money Tracker di subdomain atau di `alvinreihans.web.id/app/...`) ditunda (lihat `06-project-stories.md`). Dua opsi tetap terbuka: subdomain (tambah domain di project Vercel lain dan satu CNAME di DomaiNesia) atau rewrite lewat `vercel.json` ini. Berkas ini dirancang agar mudah ditambah rewrite nanti.
+- Penempatan aplikasi lain (misalnya Money Tracker di `alvinreihans.vercel.app/app/...`) ditunda (lihat `06-project-stories.md`). Tanpa domain sendiri, opsi subdomain tidak tersedia; yang tersisa rewrite lewat `vercel.json` ini. Berkas ini dirancang agar mudah ditambah rewrite nanti.
 - Analytics, render di server saat permintaan (SSR runtime), dan CDN tambahan. Prerender saat build dibahas di `08-prerender.md`.
 
 ## Pertanyaan terbuka

@@ -66,7 +66,7 @@ const og = `<!doctype html>
   <div class="text">
     <div class="name">Alvin Reihansyah Makarim</div>
     <div class="role">Full-Stack Developer</div>
-    <div class="domain">alvinreihans.web.id</div>
+    <div class="domain">alvinreihans.vercel.app</div>
   </div>
   <div class="beaver">${beaver}</div>
   <div class="ground"></div>

@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- The site moved to alvinreihans.vercel.app: the canonical address, Open Graph tags and image, `robots.txt`, and the sitemap now use the new domain, since alvinreihans.web.id was not renewed.
+
 ## [1.0.0] - 2026-11-01
 
 The site rebuilt as a React app: Indonesian and English, Day and Night, pixel scenery with the beaver, an experience roadmap, project stories, a CV page, and every page prerendered.

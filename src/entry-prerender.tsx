@@ -24,7 +24,7 @@ export async function render(path: string, lang: Language) {
   const i18n = createInstance();
   await i18n.use(initReactI18next).init({ ...I18N_OPTIONS, lng: lang });
 
-  const context = await handler.query(new Request(`https://alvinreihans.web.id${path}`));
+  const context = await handler.query(new Request(`https://alvinreihans.vercel.app${path}`));
   if (context instanceof Response) throw new Error(`prerender: ${path} answered with a redirect`);
   const router = createStaticRouter(handler.dataRoutes, context);
 
